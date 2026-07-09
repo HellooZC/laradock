@@ -111,7 +111,6 @@ services:
           - INSTALL_OCI8=${WORKSPACE_INSTALL_OCI8}
           - INSTALL_V8JS=${WORKSPACE_INSTALL_V8JS}
           - COMPOSER_GLOBAL_INSTALL=${WORKSPACE_COMPOSER_GLOBAL_INSTALL}
-          - WORKSPACE_ALLOW_RELEASE_INFO_CHANGE=${WORKSPACE_ALLOW_RELEASE_INFO_CHANGE}
           - COMPOSER_VERSION=${WORKSPACE_COMPOSER_VERSION}
           - COMPOSER_AUTH_JSON=${WORKSPACE_COMPOSER_AUTH_JSON}
           - COMPOSER_REPO_PACKAGIST=${WORKSPACE_COMPOSER_REPO_PACKAGIST}
@@ -156,6 +155,7 @@ services:
           - NODE_VERSION=${WORKSPACE_NODE_VERSION}
           - YARN_VERSION=${WORKSPACE_YARN_VERSION}
           - DRUSH_VERSION=${WORKSPACE_DRUSH_VERSION}
+          - AST_VERSION=${WORKSPACE_AST_VERSION}
           - IMAGEMAGICK_VERSION=${WORKSPACE_IMAGEMAGICK_VERSION}
           - TZ=${WORKSPACE_TIMEZONE}
           - BLACKFIRE_CLIENT_ID=${BLACKFIRE_CLIENT_ID}
@@ -211,8 +211,14 @@ services:
         - DOCKER_CERT_PATH=/certs/client
         - CHOKIDAR_USEPOLLING=true
       networks:
-        - frontend
-        - backend
+        frontend:
+          aliases:
+            - aero-api.test
+            - fleet-api.test
+        backend:
+          aliases:
+            - aero-api.test
+            - fleet-api.test
       links:
         - docker-in-docker
 
@@ -317,6 +323,39 @@ services:
         - ./php-fpm/php${PHP_VERSION}.ini:/usr/local/etc/php/php.ini
         - ${APP_CODE_PATH_HOST}:${APP_CODE_PATH_CONTAINER}${APP_CODE_CONTAINER_FLAG}
         - docker-in-docker:/certs/client
+        - ../has-aviation-aero-office:/var/www/has-aviation-aero-office
+        - ../has-aviation-aero-portal:/var/www/has-aviation-aero-portal
+        - ../has-aviation-aero-lms:/var/www/has-aviation-aero-lms
+        - ../has-aviation-aero-safety:/var/www/has-aviation-aero-safety
+        - ../has-aviation-aero-audit:/var/www/has-aviation-aero-audit
+        - ../sepang-aircraft-engineering-competency:/var/www/sepang-aircraft-engineering-competency
+        - ../sepang-aircraft-engineering-lms:/var/www/sepang-aircraft-engineering-lms
+        - ../sepang-aircraft-engineering-office:/var/www/sepang-aircraft-engineering-office
+        - ../sepang-aircraft-engineering-atlas:/var/www/sepang-aircraft-engineering-atlas
+        - ../damai-lagoon-resort-web:/var/www/damai-lagoon-resort-web
+        - ../one-imperial-web:/var/www/one-imperial-web
+        - ../bmm-aero-lms:/var/www/bmm-aero-lms
+        - ../bmm-aero-competency:/var/www/bmm-aero-competency
+        - ../bmm-aero-portal:/var/www/bmm-aero-portal
+        - ../bmm-aero-office:/var/www/bmm-aero-office
+        - ../cst-demo-office:/var/www/cst-demo-office
+        - ../cst-demo-lms:/var/www/cst-demo-lms
+        - ../riverside-majestic-puteri-wing-web:/var/www/riverside-majestic-puteri-wing-web
+        - ../aeroaviationtech-website:/var/www/aeroaviationtech-website
+        - ../aero-learning:/var/www/aero-learning
+        - ../aero-competency:/var/www/aero-competency
+        - ../aero-portal:/var/www/aero-portal
+        - ../aero-office:/var/www/aero-office
+        - ../aero-safety:/var/www/aero-safety
+        - ../aero-audit:/var/www/aero-audit
+        - ../aero-api:/var/www/aero-api
+        - ../guest-feedback-survey:/var/www/guest-feedback-survey
+        - ../ade-aero-learning:/var/www/ade-aero-learning
+        - ../ade-aero-portal:/var/www/ade-aero-portal
+        - ../ade-aero-office:/var/www/ade-aero-office
+        - ../tomas-web:/var/www/tomas-web
+        - ../fleet-lorry:/var/www/fleet-lorry
+        - ../core-frontend-development:/var/www/core-frontend-development
       expose:
         - "9000"
       extra_hosts:
@@ -470,6 +509,39 @@ services:
         - ${NGINX_HOST_LOG_PATH}:/var/log/nginx
         - ${NGINX_SITES_PATH}:/etc/nginx/sites-available
         - ${NGINX_SSL_PATH}:/etc/nginx/ssl
+        - ../has-aviation-aero-portal:/var/www/has-aviation-aero-portal
+        - ../has-aviation-aero-office:/var/www/has-aviation-aero-office
+        - ../has-aviation-aero-lms:/var/www/has-aviation-aero-lms
+        - ../has-aviation-aero-audit:/var/www/has-aviation-aero-audit
+        - ../has-aviation-aero-safety:/var/www/has-aviation-aero-safety
+        - ../sepang-aircraft-engineering-atlas:/var/www/sepang-aircraft-engineering-atlas
+        - ../sepang-aircraft-engineering-competency:/var/www/sepang-aircraft-engineering-competency
+        - ../sepang-aircraft-engineering-lms:/var/www/sepang-aircraft-engineering-lms
+        - ../sepang-aircraft-engineering-office:/var/www/sepang-aircraft-engineering-office
+        - ../damai-lagoon-resort-web:/var/www/damai-lagoon-resort-web
+        - ../one-imperial-web:/var/www/one-imperial-web
+        - ../bmm-aero-lms:/var/www/bmm-aero-lms
+        - ../bmm-aero-competency:/var/www/bmm-aero-competency
+        - ../bmm-aero-portal:/var/www/bmm-aero-portal
+        - ../bmm-aero-office:/var/www/bmm-aero-office
+        - ../cst-demo-office:/var/www/cst-demo-office
+        - ../cst-demo-lms:/var/www/cst-demo-lms
+        - ../riverside-majestic-puteri-wing-web:/var/www/riverside-majestic-puteri-wing-web
+        - ../aeroaviationtech-website:/var/www/aeroaviationtech-website
+        - ../aero-portal:/var/www/aero-portal
+        - ../aero-office:/var/www/aero-office
+        - ../aero-learning:/var/www/aero-learning
+        - ../aero-competency:/var/www/aero-competency
+        - ../aero-safety:/var/www/aero-safety
+        - ../guest-feedback-survey:/var/www/guest-feedback-survey
+        - ../aero-audit:/var/www/aero-audit
+        - ../aero-api:/var/www/aero-api
+        - ../ade-aero-learning:/var/www/ade-aero-learning
+        - ../ade-aero-portal:/var/www/ade-aero-portal
+        - ../ade-aero-office:/var/www/ade-aero-office
+        - ../tomas-web:/var/www/tomas-web
+        - ../fleet-lorry:/var/www/fleet-lorry
+        - ../core-frontend-development:/var/www/core-frontend-development
       ports:
         - "${NGINX_HOST_HTTP_PORT}:80"
         - "${NGINX_HOST_HTTPS_PORT}:443"
@@ -477,8 +549,14 @@ services:
       depends_on:
         - php-fpm
       networks:
-        - frontend
-        - backend
+        frontend:
+          aliases:
+            - aero-api.test
+            - fleet-api.test
+        backend:
+          aliases:
+            - aero-api.test
+            - fleet-api.test
       extra_hosts:
         - "host.docker.internal:host-gateway"  
 
@@ -1667,7 +1745,7 @@ services:
 ### Docker-in-Docker ################################################
     docker-in-docker:
       restart: always
-      image: docker:29-dind
+      image: docker:20.10-dind
       environment:
         DOCKER_TLS_SAN: DNS:docker-in-docker
       privileged: true
